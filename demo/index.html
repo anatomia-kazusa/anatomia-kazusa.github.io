@@ -63,8 +63,10 @@
   }
   .brand { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 14px; color: var(--acc); letter-spacing: 1.5px; display: flex; align-items: center; gap: 8px; min-width: 0; }
   .brand a.brand-home { color: var(--acc); text-decoration: none; white-space: nowrap; }
+  .brand-short { display: none; }
   .brand span.brand-sub { color: var(--text); font-family: "Segoe UI", sans-serif; letter-spacing: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .demo-subbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 7px 18px; background: rgba(201,162,75,0.08); border-bottom: 1px solid var(--border); flex-shrink: 0; }
   .btn { background: transparent; border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 7px; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: var(--shadow); transition: .12s; text-decoration: none; white-space: nowrap; }
   .btn:hover { border-color: var(--acc); color: var(--acc); }
   .btn.primary { background: var(--acc); color: var(--on-acc); border-color: var(--acc); }
@@ -298,17 +300,31 @@
   .aside-backdrop.open { display: block; }
 
   @media (max-width: 820px) {
-    header { padding: env(safe-area-inset-top) 12px 0; gap: 6px; }
-    .brand { font-size: 13px; letter-spacing: 1px; }
-    .brand span.brand-sub { display: none; }
-    .btn { padding: 6px 9px; font-size: 12px; gap: 5px; }
+    header {
+      height: calc(50px + env(safe-area-inset-top));
+      padding: env(safe-area-inset-top) 14px 0;
+      justify-content: space-between;
+      flex-wrap: nowrap;
+      overflow: hidden;
+      gap: 8px;
+    }
+    .mobile-menu-btn { display: none !important; }
+    .brand { font-size: 14px; letter-spacing: 1px; flex-shrink: 0; white-space: nowrap; }
+    .brand-full, .brand span.brand-sub { display: none; }
+    .brand-short { display: inline; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .hide-mob { display: none; }
+    .btn { padding: 6px 10px; font-size: 12px; gap: 5px; }
+    .btn.icon-btn-mob { width: 34px; height: 34px; padding: 0; justify-content: center; }
     .btn .btn-lbl-hide-sm { display: none; }
-    .progress-pill { font-size: 11px; padding: 4px 8px; }
-    .demo-badge { font-size: 10px; padding: 3px 7px; }
+    .progress-pill { font-size: 11.5px; padding: 5px 9px; }
+    .demo-subbar { padding: 7px 14px; }
+    .demo-badge { font-size: 10.5px; padding: 3px 8px; }
+    .btn-demo-cta { font-size: 12px; padding: 5px 10px; }
     aside {
       position: fixed;
       left: -100%;
-      top: calc(56px + env(safe-area-inset-top));
+      top: calc(50px + env(safe-area-inset-top));
       bottom: calc(56px + env(safe-area-inset-bottom));
       z-index: 25;
       width: 88%;
@@ -316,10 +332,9 @@
       transition: left .2s ease;
     }
     aside.open { left: 0; box-shadow: 4px 0 24px rgba(0,0,0,.45); }
-    .mobile-menu-btn { display: inline-flex; }
     .mobile-bottom-nav { display: grid; }
     body.locked .mobile-bottom-nav { display: none; }
-    main { padding: 16px 14px calc(76px + env(safe-area-inset-bottom)); }
+    main { padding: 16px 14px calc(115px + env(safe-area-inset-bottom)) !important; }
     .card-block { padding: 16px 16px; }
     .doc-title { font-size: 21px; }
     input, select, .controls input, .controls select { font-size: 16px !important; }
@@ -327,7 +342,7 @@
   @media print {
     :root, body, body.light { --bg:#fff; --panel:#fff; --border:#d8dfe8; --text:#000; --muted:#444; --acc:#6b5217; --acc-bg:#f6efe0; --code:#f5f5f5;
       --def-bg:#FBF9F4; --def-bar:#C89B3C; --def-title:#8A6620; --warn-bg:#FDF7F5; --warn-bar:#9F2B2B; --warn-title:#8C2323; --note-bg:#F3F2EE; --note-bar:#8B95A7; --note-title:#4B5568; --link:#264673; --shadow:none; }
-    header, aside, .task-bar, .no-print, .pager, .mobile-bottom-nav, #lock-screen, .aside-backdrop { display: none !important; }
+    header, .demo-subbar, aside, .task-bar, .no-print, .pager, .mobile-bottom-nav, #lock-screen, .aside-backdrop { display: none !important; }
     body, main { height: auto !important; overflow: visible !important; background: #fff !important; color: #000 !important; padding: 0 !important; display: block !important; }
     .card-block { border: none !important; padding: 0 !important; box-shadow: none !important; }
     .callout { break-inside: avoid; }
@@ -341,15 +356,15 @@
 <header>
   <div class="brand">
     <button class="btn mobile-menu-btn" aria-label="Меню" onclick="toggleAside()"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="brand-home" href="../" title="Ко всем модулям">§ АНАТОМИЯ КАЗУСА</a> <span class="brand-sub">• Демо-версия (3 задачи + 2 конспекта)</span>
+    <a class="brand-home" href="../" title="Ко всем модулям"><span class="brand-full">§ АНАТОМИЯ КАЗУСА</span><span class="brand-short">§ ДЕМО</span></a> <span class="brand-sub">• Демо-версия (3 задачи + 2 конспекта)</span>
   </div>
   <div class="top-actions">
-    <span class="demo-badge">ДЕМО-РЕЖИМ</span><a class="btn btn-demo-cta" href="https://t.me/anatomia_kazusa_bot" target="_blank" rel="noopener noreferrer">Получить полный доступ</a>
-    <div class="progress-pill" id="prog">Решено: 0 / 0</div>
-    <button class="btn" onclick="toggleTheme()" title="Сменить тему"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="btn-lbl-hide-sm">Тема</span></button>
+    <div class="progress-pill" id="prog"><span class="hide-mob">Решено: </span><span id="prog-cnt">0 / 0</span></div>
+    <button class="btn icon-btn-mob" id="btn-theme" onclick="toggleTheme()" title="Сменить тему"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span class="btn-lbl-hide-sm">Тема</span></button>
     
   </div>
 </header>
+<div class="demo-subbar no-print"><span class="demo-badge">ДЕМО-РЕЖИМ</span><a class="btn btn-demo-cta" href="https://t.me/anatomia_kazusa_bot" target="_blank" rel="noopener noreferrer">Получить полный доступ</a></div>
 <div class="layout">
   <div class="aside-backdrop" id="aside-backdrop" onclick="closeAside()"></div>
   <aside id="sidebar">
@@ -735,7 +750,7 @@ function logout() {
   currentId = null;
   document.getElementById("list").innerHTML = "";
   document.getElementById("viewer").innerHTML = "";
-  document.getElementById("prog").textContent = "Решено: 0 / 0";
+  document.getElementById("prog-cnt").textContent = "0 / 0";
   closeAside();
   document.body.classList.add("locked");
   const ls = document.getElementById("lock-screen");
@@ -833,7 +848,7 @@ function onSearch() {
 
 function updateProgress() {
   const tasks = DOCS.filter(d => d.kind === "task");
-  document.getElementById("prog").textContent = `Решено: ${tasks.filter(t => doneSet.has(t.id)).length} / ${tasks.length}`;
+  document.getElementById("prog-cnt").textContent = `${tasks.filter(t => doneSet.has(t.id)).length} / ${tasks.length}`;
 }
 function switchTab(t) {
   currentTab = t;
