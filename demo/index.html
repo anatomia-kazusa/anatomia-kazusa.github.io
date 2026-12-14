@@ -42,6 +42,12 @@ function openSmartLink(url, isTelegram) {
 #access button {cursor:pointer; font:inherit}
 #access .dismiss {position:absolute; top:8px; right:6px; width:44px; height:44px; border:0; background:none; color:#E6EAF0; font-size:18px}
 #access ul {margin:0; padding:0; list-style:none; text-align:left}
+#access li label{display:flex;align-items:center;width:100%;gap:8px;cursor:pointer}
+#access li:has(:checked) label{color:#E6CB8A}
+#access input{accent-color:#e6cb8a;flex:none;width:16px;height:16px}
+#access #chosen{color:#e6cb8a;margin:6px 0}
+.demo-help,.demo-offer{background:var(--acc-bg);border-left:3px solid var(--acc);padding:14px 16px;margin:12px 0;border-radius:8px;font-size:15px;line-height:1.5}
+.demo-offer .btn,.demo-help .btn{margin-top:10px;display:block}
 #access li {display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #303747}
 #access small {display:block; font-size:12px; color:#B5BFD0}
 #access strong {margin-left:auto; white-space:nowrap; text-align:right; color:#E6CB8A; font-variant-numeric:tabular-nums}
@@ -407,7 +413,7 @@ function openSmartLink(url, isTelegram) {
 <header>
   <div class="brand">
     <button class="btn mobile-menu-btn" aria-label="Меню" onclick="toggleAside()"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="brand-home" href="../" title="Ко всем модулям"><span class="brand-full">§ АНАТОМИЯ КАЗУСА</span><span class="brand-short">§ ДЕМО</span></a> <span class="brand-sub">• Демо-версия (3 задачи + 2 конспекта)</span>
+    <a class="brand-home" href="../index.html" title="Ко всем модулям"><span class="brand-full">§ АНАТОМИЯ КАЗУСА</span><span class="brand-short">§ ДЕМО</span></a> <span class="brand-sub">• Демо-версия (3 задачи + 2 конспекта)</span>
   </div>
   <div class="top-actions">
     <div class="progress-pill" id="prog"><span class="hide-mob">Решено: </span><span id="prog-cnt">0 / 0</span></div>
@@ -415,33 +421,62 @@ function openSmartLink(url, isTelegram) {
     
   </div>
 </header>
-<div class="demo-subbar no-print"><span class="demo-badge">ДЕМО-РЕЖИМ</span><button type="button" class="btn btn-demo-cta" aria-haspopup="dialog" aria-controls="access">Получить полный доступ</button></div>
+<div class="demo-subbar no-print"><span class="demo-badge">ДЕМО-РЕЖИМ</span><button type="button" class="btn btn-demo-cta" aria-haspopup="dialog" aria-controls="access">Комплекты и цены</button></div>
 <dialog id="access" aria-labelledby="access-title">
   <div class="access-panel">
     <button class="dismiss" type="button" aria-label="Закрыть">✕</button>
-    <h2 id="access-title">Полный доступ «Комплект 3-в-1»</h2>
-    <ul>
-      <li><span>Модуль ГП 1 <small>(33 темы + 161 задача + 333 теста):</small></span> <strong>3 900 ₽</strong></li>
-      <li><span>Модуль ГП 2 <small>(25 тем + 150 задач):</small></span> <strong>3 900 ₽</strong></li>
-      <li><span>Модуль МП <small>(35 тем + 114 задач):</small></span> <strong>3 900 ₽</strong></li>
-      <li><span>Триада <small>(все 3 модуля: 93 темы + 424 задачи):</small></span> <strong>9 000 ₽ <small>(выгода 2 700 ₽)</small></strong></li>
-    </ul>
-    <p>В комплекте: онлайн-тренажёр (iPhone, Android, ПК), фирменные PDF А4 и база Obsidian навсегда.</p>
-    <button class="action primary" data-link="author"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z M7 9h10M7 13h7"/></svg>Оплатить напрямую / Написать автору</button>
-    <button class="action" data-link="pay"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h5"/></svg>Витрина онлайн-оплаты</button>
-    <button class="action catalog" data-link="catalog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/></svg>Открыть каталог в боте</button>
+    <h2 id="access-title">Выберите комплект</h2>
+    <ul><li><label><input type="radio" name="kit" value="gp1" checked><span>Гражданское право · Общая часть<small>33 конспекта · 161 задача</small></span><strong>3 900 ₽</strong></label></li><li><label><input type="radio" name="kit" value="gp2"><span>Гражданское право · Особенная часть<small>25 конспектов · 150 задач</small></span><strong>3 900 ₽</strong></label></li><li><label><input type="radio" name="kit" value="mp"><span>Международное право<small>35 конспектов · 112 задач</small></span><strong>3 900 ₽</strong></label></li><li><label><input type="radio" name="kit" value="triada"><span>Триада · Все три модуля<small>93 конспекта · 423 задачи</small></span><strong>9 000 ₽<small>Выгода 2 700 ₽</small></strong></label></li></ul>
+    <p>Тренажёр, два PDF и база Obsidian в каждом модуле. Оплата один раз, без подписки.</p>
+    <p id="chosen" aria-live="polite"></p>
+    <button class="action primary" data-link="author"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z M7 9h10M7 13h7"/></svg>Написать автору в Telegram</button>
+    <button class="action" data-link="pay"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h5"/></svg>Открыть сообщество ВК</button>
+    <button class="action catalog" data-link="catalog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/></svg>Открыть каталог в Telegram</button>
   </div>
 </dialog>
 <script>
 (() => {
   const dialog = document.getElementById('access');
   const links = {"author":["https://t.me/history_tutor",true],"pay":["https://vk.ru/anatomia_kazusa",false],"catalog":["https://t.me/anatomia_kazusa_bot?start=catalog",true]};
-  document.querySelector('.btn-demo-cta').onclick = () => dialog.showModal();
+  const info = {"gp1":{"title":"Гражданское право · Общая часть","notes":"33 конспекта","tasks":"161 задача","price":"3 900 ₽","module":"ГП1"},"gp2":{"title":"Гражданское право · Особенная часть","notes":"25 конспектов","tasks":"150 задач","price":"3 900 ₽","module":"ГП2"},"mp":{"title":"Международное право","notes":"35 конспектов","tasks":"112 задач","price":"3 900 ₽","module":"МП"},"triada":{"title":"Триада · Все три модуля","notes":"93 конспекта","tasks":"423 задачи","price":"9 000 ₽","module":"COMBO"}};
+  const chosen = () => dialog.querySelector('input:checked').value;
+  const refresh = () => {
+    const item = info[chosen()];
+    dialog.querySelector('#chosen').textContent = item.title + ' · ' + item.price;
+  };
+  dialog.addEventListener('change', refresh);
+  window.chooseProduct = (slug) => {
+    if(info[slug]) dialog.querySelector('input[value="'+slug+'"]').checked=true;
+    refresh();
+    dialog.showModal();
+    dialog.scrollTop=0;
+  };
+  document.querySelector('.btn-demo-cta').onclick = () => chooseProduct();
+  window.demoOffer = (module, complete) => {
+    const key = complete ? 'triada' : Object.keys(info).find(k=>info[k].module===module);
+    const item = info[key];
+    if(!item) return "";
+    const title = complete ? "Все три задачи отмечены как решённые" : item.title;
+    return '<div class="demo-offer no-print"><strong>'+title+'</strong><br>'+
+      (complete ? 'В «Триаде» ' : '') + item.tasks + ' · ' + item.notes + ' · ' + item.price +
+      '<button class="btn" type="button" data-offer="'+key+'">Посмотреть комплект</button></div>';
+  };
+  document.addEventListener("click", e=>{
+    const button=e.target.closest("[data-offer]");
+    if(button) chooseProduct(button.dataset.offer);
+    if(e.target.closest("#dismiss-guide")){
+      document.getElementById("demo-help")?.remove();
+      try{localStorage.setItem("ak_demo_guide","seen")}catch{}
+    }
+  });
   dialog.querySelector('.dismiss').onclick = () => dialog.close();
   dialog.onclick = event => {
     if (event.target === dialog) dialog.close();
     const button = event.target.closest('[data-link]');
-    if (button) openSmartLink(...links[button.dataset.link]);
+    if (!button) return;
+    const [url,tg] = links[button.dataset.link];
+    const message = 'Здравствуйте! Хочу купить комплект «'+info[chosen()].title+'». Как оформить заказ?';
+    openSmartLink(button.dataset.link==='author' ? url+'?text='+encodeURIComponent(message) : url,tg);
   };
 })();
 </script>
@@ -1021,6 +1056,14 @@ function openDoc(id, pushHist, keepFromResults = false) {
     <h1 class="doc-title">${escHtml(d.heading)}</h1><div class="meta-row">${idBadge}${pills}</div></div>`;
 
   if (d.kind === "task") {
+    let offer = "", complete = false;
+    if (!IS_PROTECTED && window.demoOffer) {
+      complete = DOCS.filter(x=>x.kind==="task").every(x=>doneSet.has(x.id));
+      offer = demoOffer(d.module,complete);
+      let seen=false;
+      try{seen=!!localStorage.getItem("ak_demo_guide")}catch{}
+      if(!seen && !complete) h+='<div id="demo-help" class="demo-help no-print">В демо 3 задачи и 2 конспекта. Сначала решите задачу, затем откройте ответ и разбор. Для печати выберите лист ученика или тренера.<button class="btn" id="dismiss-guide">Понятно</button></div>';
+    }
     h += `<div class="card-block"><h2>Условие задачи</h2>${d.q_html}</div>
       <div class="task-bar no-print">
         <button class="btn primary" id="btn-ans" onclick="toggleAnswer()">${ICON.eye} Показать ответ и разбор</button>
@@ -1028,7 +1071,7 @@ function openDoc(id, pushHist, keepFromResults = false) {
         <button class="btn" onclick="printMode('student')">${ICON.print} Лист ученика</button>
         <button class="btn" onclick="printMode('trainer')">${ICON.print} Лист тренера</button>
       </div>
-      <div class="card-block answer-panel" id="ans-box">${d.a_html}</div>`;
+      <div class="card-block answer-panel" id="ans-box">${d.a_html}${complete ? "" : offer}</div>${complete ? offer : ""}`;
   } else {
     let chips = "";
     if (d.related && d.related.length) {

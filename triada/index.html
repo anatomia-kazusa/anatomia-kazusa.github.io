@@ -363,7 +363,7 @@
       <div class="lock-err" id="lock-err" role="alert"></div>
     </form>
     <div class="lock-links">
-      <a href="../">← Все модули</a>
+      <a href="../index.html">← Все модули</a>
       <a href="https://t.me/anatomia_kazusa_bot" target="_blank" rel="noopener noreferrer">Получить код доступа</a>
     </div>
   </div>
@@ -371,7 +371,7 @@
 <header>
   <div class="brand">
     <button class="btn mobile-menu-btn" aria-label="Меню" onclick="toggleAside()"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="brand-home" href="../" title="Ко всем модулям"><span class="brand-full">§ АНАТОМИЯ КАЗУСА</span><span class="brand-short">§ ТРИАДА</span></a> <span class="brand-sub">• ТРИАДА: ГП 1 + ГП 2 + МП</span>
+    <a class="brand-home" href="../index.html" title="Ко всем модулям"><span class="brand-full">§ АНАТОМИЯ КАЗУСА</span><span class="brand-short">§ ТРИАДА</span></a> <span class="brand-sub">• ТРИАДА: ГП 1 + ГП 2 + МП</span>
   </div>
   <div class="top-actions">
     <div class="progress-pill" id="prog"><span class="hide-mob">Решено: </span><span id="prog-cnt">0 / 0</span></div>
@@ -431,12 +431,11 @@
 <div id="lightbox"><button class="close" aria-label="Закрыть">✕</button><img alt=""><div class="lb-svg"></div></div>
 
 <script>
-try {
-  if (window.Telegram && window.Telegram.WebApp) {
-    window.Telegram.WebApp.ready();
-    window.Telegram.WebApp.expand();
-  }
-} catch (_) {}
+
+const tg = window.Telegram?.WebApp;
+try { tg?.ready?.(); } catch (_) {}
+try { tg?.expand?.(); } catch (_) {}
+
 
 const IS_PROTECTED = true;
 const MODULE_SLUG = "triada";
@@ -444,7 +443,7 @@ const PASS_STORAGE_KEY = "ak_pass_" + MODULE_SLUG;
 const STORAGE_KEY = "ak_done_COMBO";
 const THEME_KEY = "ak_theme_global";
 const PBKDF2_ITERS = 100000;
-const ENCRYPTED_PARTS = ["./part1.enc","./part2.enc","./part3.enc"];
+const ENCRYPTED_PARTS = ["./part1.enc?v=dfe497ff8b61f88b","./part2.enc?v=aec046535abd01c9","./part3.enc?v=9d59a6a3653a17b9"];
 const ENCRYPTED_PAYLOAD = null;
 
 let DOCS = [];
@@ -950,6 +949,14 @@ function openDoc(id, pushHist, keepFromResults = false) {
     <h1 class="doc-title">${escHtml(d.heading)}</h1><div class="meta-row">${idBadge}${pills}</div></div>`;
 
   if (d.kind === "task") {
+    let offer = "", complete = false;
+    if (!IS_PROTECTED && window.demoOffer) {
+      complete = DOCS.filter(x=>x.kind==="task").every(x=>doneSet.has(x.id));
+      offer = demoOffer(d.module,complete);
+      let seen=false;
+      try{seen=!!localStorage.getItem("ak_demo_guide")}catch{}
+      if(!seen && !complete) h+='<div id="demo-help" class="demo-help no-print">В демо 3 задачи и 2 конспекта. Сначала решите задачу, затем откройте ответ и разбор. Для печати выберите лист ученика или тренера.<button class="btn" id="dismiss-guide">Понятно</button></div>';
+    }
     h += `<div class="card-block"><h2>Условие задачи</h2>${d.q_html}</div>
       <div class="task-bar no-print">
         <button class="btn primary" id="btn-ans" onclick="toggleAnswer()">${ICON.eye} Показать ответ и разбор</button>
@@ -957,7 +964,7 @@ function openDoc(id, pushHist, keepFromResults = false) {
         <button class="btn" onclick="printMode('student')">${ICON.print} Лист ученика</button>
         <button class="btn" onclick="printMode('trainer')">${ICON.print} Лист тренера</button>
       </div>
-      <div class="card-block answer-panel" id="ans-box">${d.a_html}</div>`;
+      <div class="card-block answer-panel" id="ans-box">${d.a_html}${complete ? "" : offer}</div>${complete ? offer : ""}`;
   } else {
     let chips = "";
     if (d.related && d.related.length) {

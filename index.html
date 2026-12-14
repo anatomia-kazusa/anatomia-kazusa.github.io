@@ -245,84 +245,120 @@ function openSmartLink(url, isTelegram) {
     .demo-cta { width: 100%; font-size: 14.5px; padding: 14px 18px; }
     .card { padding: 18px; }
   }
+.start-links{margin-top:14px;color:var(--muted);font-size:14px;line-height:2}
+.start-links a,.start-actions a{color:#e6cb8a;text-underline-offset:4px}
+.start-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.start-actions .card-enter{color:#e6eaf0}
+.card .lock-pill{font-size:16px;color:#e6cb8a}
+.card .card-title{font:normal 23px/1.2 Georgia,serif}
+.card .card-foot{padding-top:0;border:0;margin-top:auto}
+.card .card-stats{font-size:14px}
+.card:nth-child(1) .card-tag{color:#86baff}
+.card:nth-child(2) .card-tag{color:#caa4fb}
+.card:nth-child(3) .card-tag{color:#71dcb4}
+.card .card-tag{letter-spacing:1px}
+.about-kit{margin:28px auto;line-height:1.55}
+.about-kit h2{color:#e6cb8a;font:normal 25px Georgia,serif}
+.about-kit details{border-top:1px solid #293447;padding:12px 0}
+.about-kit p{color:#b4bfce;margin:10px 0 16px}
+.about-kit summary{cursor:pointer}
 </style>
 </head>
 <body>
 <div class="wrap">
   <section class="hero">
-    <div class="brand-kicker">§ АНАТОМИЯ КАЗУСА • Сезон 2026/2027</div>
+    <div class="brand-kicker">§ АНАТОМИЯ КАЗУСА · 2026/27</div>
     <h1>Онлайн-тренажёр по олимпиадному праву</h1>
-    <p class="subtitle">Опорные конспекты с правовыми схемами и банк олимпиадных задач ВсОШ, «Высшей пробы», «Ломоносова», Кутафинской олимпиады и СПбГУ — на компьютере, планшете и телефоне.</p>
-    <a class="demo-cta" href="./demo/">
+    <p class="subtitle">423 задачи с разборами и 93 конспекта для подготовки к ВсОШ и перечневым олимпиадам. Решайте сами или печатайте листы для занятий.</p>
+    <a class="demo-cta" href="./demo/index.html">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
-      Попробовать бесплатное демо (3 задачи + 2 конспекта)
+      Решить 3 задачи бесплатно
     </a>
+    <div class="start-links">Без регистрации · 3 задачи и 2 конспекта<br><a href="#modules">У меня есть код доступа ↓</a></div>
   </section>
-
-  <div class="section-label">Вход по коду доступа</div>
+  <div class="section-label" id="modules">Комплекты и вход</div>
 
   <section class="grid">
-        <a class="card" href="./gp1/">
+        <article class="card">
       <div>
         <div class="card-top">
-          <span class="card-tag">GP1</span>
-          <span class="lock-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> По коду</span>
+          <span class="card-tag">ГП1</span>
+          <span class="lock-pill">3 900 ₽</span>
         </div>
-        <h2 class="card-title">Модуль ГП 1</h2>
+        <h2 class="card-title">Гражданское право · Общая часть</h2>
         <p class="card-desc">Общая часть ГК РФ, сроки и исковая давность, вещное право, общие положения об обязательствах и договорах.</p>
       </div>
       <div class="card-foot">
-        <span class="card-stats">33 конспекта · 162 задачи</span>
-        <span class="card-enter">Войти <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="card-stats">33 конспекта · 161 задача</span>
       </div>
-    </a>
-    <a class="card" href="./gp2/">
+      <div class="start-actions">
+        <a href="https://t.me/anatomia_kazusa_bot?start=catalog" onclick="openSmartLink(this.href,true);return false">Каталог в Telegram</a>
+        <a class="card-enter" href="./gp1/index.html"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Войти по коду</a>
+      </div>
+    </article>
+    <article class="card">
       <div>
         <div class="card-top">
-          <span class="card-tag">GP2</span>
-          <span class="lock-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> По коду</span>
+          <span class="card-tag">ГП2</span>
+          <span class="lock-pill">3 900 ₽</span>
         </div>
-        <h2 class="card-title">Модуль ГП 2</h2>
+        <h2 class="card-title">Гражданское право · Особенная часть</h2>
         <p class="card-desc">Отдельные виды обязательств, деликтное и наследственное право, интеллектуальная собственность.</p>
       </div>
       <div class="card-foot">
         <span class="card-stats">25 конспектов · 150 задач</span>
-        <span class="card-enter">Войти <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
-    </a>
-    <a class="card" href="./mp/">
+      <div class="start-actions">
+        <a href="https://t.me/anatomia_kazusa_bot?start=catalog" onclick="openSmartLink(this.href,true);return false">Каталог в Telegram</a>
+        <a class="card-enter" href="./gp2/index.html"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Войти по коду</a>
+      </div>
+    </article>
+    <article class="card">
       <div>
         <div class="card-top">
-          <span class="card-tag">MP</span>
-          <span class="lock-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> По коду</span>
+          <span class="card-tag">МП</span>
+          <span class="lock-pill">3 900 ₽</span>
         </div>
-        <h2 class="card-title">Модуль МП</h2>
+        <h2 class="card-title">Международное право</h2>
         <p class="card-desc">Право международных договоров, ответственность государств, морское, гуманитарное и международное частное право.</p>
       </div>
       <div class="card-foot">
         <span class="card-stats">35 конспектов · 112 задач</span>
-        <span class="card-enter">Войти <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </div>
-    </a>
-    <a class="card featured" href="./triada/">
+      <div class="start-actions">
+        <a href="https://t.me/anatomia_kazusa_bot?start=catalog" onclick="openSmartLink(this.href,true);return false">Каталог в Telegram</a>
+        <a class="card-enter" href="./mp/index.html"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Войти по коду</a>
+      </div>
+    </article>
+    <article class="card featured">
       <div>
         <div class="card-top">
           <span class="card-tag">ВСЕ 3 МОДУЛЯ</span>
-          <span class="lock-pill"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> По коду</span>
+          <span class="lock-pill">9 000 ₽</span>
         </div>
-        <h2 class="card-title">Единая Триада</h2>
-        <p class="card-desc">Полный объединённый тренажёр по всем трём модулям с сквозным поиском и перекрёстными ссылками.</p>
+        <h2 class="card-title">Триада · Все три модуля</h2>
+        <p class="card-desc">Полный объединённый тренажёр по всем трём модулям со сквозным поиском и перекрёстными ссылками.</p>
       </div>
       <div class="card-foot">
-        <span class="card-stats">93 конспекта · 424 задачи</span>
-        <span class="card-enter">Войти <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        <span class="card-stats">93 конспекта · 423 задачи</span>
       </div>
-    </a>
+      <div class="start-actions">
+        <a href="https://t.me/anatomia_kazusa_bot?start=catalog" onclick="openSmartLink(this.href,true);return false">Каталог в Telegram</a>
+        <a class="card-enter" href="./triada/index.html"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Войти по коду</a>
+      </div>
+    </article>
   </section>
 
+  <section class="about-kit">
+    <h2>В каждом комплекте</h2>
+    <p>Тренажёр в браузере, две книги PDF для чтения и печати и база заметок Obsidian. Разовая покупка без подписки.</p>
+    <details><summary>Как готовиться самостоятельно?</summary><p>Выберите тему, решите задачу и откройте разбор. Из него можно перейти к конспекту. Отмечайте решённые задачи, чтобы возвращаться к остальным.</p></details>
+    <details><summary>Как подготовить занятие?</summary><p>Выберите задания по теме, олимпиаде и году. Кнопка «Лист ученика» печатает условие, а «Лист тренера» добавляет ответ и разбор.</p></details>
+    <details><summary>Как купить комплект и войти?</summary><p>Выберите комплект в каталоге Telegram или напишите в сообщения сообщества ВК. Получив код, откройте нужный модуль и нажмите «Войти по коду».</p></details>
+  </section>
   <footer>
-    Доступ к модулям защищён криптографическим шифрованием AES-256-GCM.<br>
-    Получить код доступа: <a href="https://t.me/anatomia_kazusa_bot?start=catalog" onclick="openSmartLink(this.href, true); return false" target="_blank" rel="noopener noreferrer">@anatomia_kazusa_bot</a>
+    <a href="https://vk.ru/anatomia_kazusa" target="_blank" rel="noopener noreferrer">Сообщество ВК</a>　·　
+    <a href="https://t.me/anatomia_kazusa_bot?start=catalog" onclick="openSmartLink(this.href, true); return false" target="_blank" rel="noopener noreferrer">Каталог в Telegram</a>
   </footer>
 </div>
 <script>
