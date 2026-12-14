@@ -9,7 +9,6 @@
 <meta name="theme-color" content="#0D1016">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D1016'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23C9A24B' stroke-width='2' stroke-opacity='0.6'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='40' font-weight='700' fill='%23C9A24B'%3E%C2%A7%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D1016'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23C9A24B' stroke-width='2' stroke-opacity='0.6'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='40' font-weight='700' fill='%23C9A24B'%3E%C2%A7%3C/text%3E%3C/svg%3E">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script>
 function openSmartLink(url, isTelegram) {
   const tg = window.Telegram?.WebApp;
@@ -533,15 +532,32 @@ function openSmartLink(url, isTelegram) {
 
 <script>
 
-const tg = window.Telegram?.WebApp;
-try { tg?.ready?.(); } catch (_) {}
-try { tg?.expand?.(); } catch (_) {}
-
-try {
-  if (tg?.platform && tg.platform !== 'unknown' && tg.isVersionAtLeast?.('8.0') && !tg.isFullscreen) {
-    tg.requestFullscreen?.();
+(function setupTelegram() {
+  function ready() {
+    const tg = window.Telegram?.WebApp;
+    try { tg?.ready?.(); } catch (_) {}
+    try { tg?.expand?.(); } catch (_) {}
+    try {
+      if (true && tg?.platform && tg.platform !== 'unknown' &&
+          tg.isVersionAtLeast?.('8.0') && !tg.isFullscreen) tg.requestFullscreen?.();
+    } catch (_) {}
   }
-} catch (_) {}
+  if (window.Telegram?.WebApp) { ready(); return; }
+  let miniApp = /(?:^|[#?&])tgWebApp(?:Platform|Version|Data)=/.test(location.hash)
+    || !!window.TelegramWebviewProxy;
+  try {
+    if (miniApp) sessionStorage.setItem('ak_mini_app', '1');
+    else miniApp = sessionStorage.getItem('ak_mini_app') === '1';
+  } catch (_) {}
+  if (!miniApp) return;
+  window.addEventListener('load', () => {
+    const sdk = document.createElement('script');
+    sdk.async = true;
+    sdk.onload = ready;
+    sdk.src = 'https://telegram.org/js/telegram-web-app.js';
+    document.head.appendChild(sdk);
+  }, { once: true });
+})();
 
 
 const IS_PROTECTED = false;
@@ -571,7 +587,15 @@ let DOCS = [];
   });
 })();
 
-let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+// Embedded browsers can disable storage. Keep the current session usable.
+function loadProgress() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (Array.isArray(ids)) return new Set(ids);
+  } catch (_) {}
+  return new Set();
+}
+let doneSet = loadProgress();
 let currentTab = "task";
 let currentId = null;
 let historyStack = [];
@@ -779,7 +803,7 @@ function updateMobileNavButtons() {
 }
 
 function setupShell() {
-  if (localStorage.getItem(THEME_KEY) === "light") document.body.classList.add("light");
+  try { if (localStorage.getItem(THEME_KEY) === "light") document.body.classList.add("light"); } catch (_) {}
   ["f-mod", "f-ol", "f-yr", "f-st", "f-topic"].forEach(id => document.getElementById(id).addEventListener("change", onFilter));
   document.getElementById("q").addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(onSearch, 140); });
 
@@ -1119,7 +1143,7 @@ function toggleAnswer() {
 }
 function toggleDone(id) {
   if (doneSet.has(id)) doneSet.delete(id); else doneSet.add(id);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet])); } catch (_) {}
   updateProgress();
   const open = document.getElementById("ans-box") && document.getElementById("ans-box").classList.contains("open");
   openDoc(id, false, fromResults);
@@ -1132,7 +1156,7 @@ function printMode(mode) {
 }
 function toggleTheme() {
   const light = document.body.classList.toggle("light");
-  localStorage.setItem(THEME_KEY, light ? "light" : "dark");
+  try { localStorage.setItem(THEME_KEY, light ? "light" : "dark"); } catch (_) {}
 }
 
 boot();
