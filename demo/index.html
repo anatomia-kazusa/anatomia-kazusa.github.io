@@ -9,6 +9,57 @@
 <meta name="theme-color" content="#0D1016">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D1016'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23C9A24B' stroke-width='2' stroke-opacity='0.6'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='40' font-weight='700' fill='%23C9A24B'%3E%C2%A7%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D1016'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23C9A24B' stroke-width='2' stroke-opacity='0.6'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='40' font-weight='700' fill='%23C9A24B'%3E%C2%A7%3C/text%3E%3C/svg%3E">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+function openSmartLink(url, isTelegram) {
+  const tg = window.Telegram?.WebApp;
+  if (tg?.platform && tg.platform !== 'unknown') {
+    if (isTelegram && typeof tg.openTelegramLink === 'function') {
+      try { tg.openTelegramLink(url); return; } catch (_) {}
+    }
+    if (typeof tg.openLink === 'function') {
+      try { tg.openLink(url); return; } catch (_) {}
+    }
+  }
+  window.open(url, '_blank', 'noopener,noreferrer');
+}
+</script>
+
+<style>
+#access {
+  --top-inset: max(env(safe-area-inset-top), calc(var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px)));
+  --bottom-inset: max(env(safe-area-inset-bottom), calc(var(--tg-safe-area-inset-bottom, 0px) + var(--tg-content-safe-area-inset-bottom, 0px)));
+  position:fixed; inset:var(--top-inset) 0 var(--bottom-inset); margin:auto;
+  width:min(510px, calc(100vw - 28px)); max-width:none; max-height:90vh;
+  max-height:calc(100dvh - var(--top-inset) - var(--bottom-inset) - 28px);
+  padding:0; overflow:auto; overscroll-behavior:contain;
+  border:1px solid #C9A24B; border-radius:18px; background:#141922; color:#E6EAF0;
+  box-shadow:0 20px 70px #0009; font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+#access::backdrop {background:rgba(5,8,14,.82)}
+.access-panel {padding:22px}
+#access h2 {margin:0 30px 16px 0; font:normal 26px/1.15 Georgia,serif; color:#E6CB8A}
+#access button {cursor:pointer; font:inherit}
+#access .dismiss {position:absolute; top:8px; right:6px; width:44px; height:44px; border:0; background:none; color:#E6EAF0; font-size:18px}
+#access ul {margin:0; padding:0; list-style:none; text-align:left}
+#access li {display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #303747}
+#access small {display:block; font-size:12px; color:#B5BFD0}
+#access strong {margin-left:auto; white-space:nowrap; text-align:right; color:#E6CB8A; font-variant-numeric:tabular-nums}
+#access li:last-child strong small {color:#E6CB8A; font-weight:400}
+#access p {margin:6px 0 16px; color:#B5BFD0; font-size:13px}
+#access .action {display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:46px; padding:10px 8px; border-radius:10px; background:none; color:#E6EAF0; border:1px solid #465064; font-weight:600; line-height:1.3}
+#access .action + .action {margin-top:8px}
+#access .primary {background:#C9A24B; color:#0D1016; border-color:#C9A24B}
+#access .catalog {border-color:transparent; color:#E6CB8A}
+#access .action:hover {filter:brightness(1.13)}
+#access svg {width:18px; height:18px; flex:none}
+@media(max-width:440px){
+  .access-panel {padding:18px 16px 10px}
+  #access h2 {font-size:24px}
+  #access .action {font-size:13px}
+}
+</style>
+
 <title>§ Анатомия казуса — Демо-версия (3 задачи + 2 конспекта)</title>
 <style>
   :root, body {
@@ -350,7 +401,6 @@
     body.print-trainer .answer-panel { display: block !important; }
   }
 </style>
-<script src="https://telegram.org/js/telegram-web-app.js?65"></script>
 </head>
 <body class="">
 
@@ -365,7 +415,37 @@
     
   </div>
 </header>
-<div class="demo-subbar no-print"><span class="demo-badge">ДЕМО-РЕЖИМ</span><a class="btn btn-demo-cta" href="https://t.me/anatomia_kazusa_bot" target="_blank" rel="noopener noreferrer">Получить полный доступ</a></div>
+<div class="demo-subbar no-print"><span class="demo-badge">ДЕМО-РЕЖИМ</span><button type="button" class="btn btn-demo-cta" aria-haspopup="dialog" aria-controls="access">Получить полный доступ</button></div>
+<dialog id="access" aria-labelledby="access-title">
+  <div class="access-panel">
+    <button class="dismiss" type="button" aria-label="Закрыть">✕</button>
+    <h2 id="access-title">Полный доступ «Комплект 3-в-1»</h2>
+    <ul>
+      <li><span>Модуль ГП 1 <small>(33 темы + 161 задача + 333 теста):</small></span> <strong>3 900 ₽</strong></li>
+      <li><span>Модуль ГП 2 <small>(25 тем + 150 задач):</small></span> <strong>3 900 ₽</strong></li>
+      <li><span>Модуль МП <small>(35 тем + 114 задач):</small></span> <strong>3 900 ₽</strong></li>
+      <li><span>Триада <small>(все 3 модуля: 93 темы + 425 задач):</small></span> <strong>9 000 ₽ <small>(выгода 2 700 ₽)</small></strong></li>
+    </ul>
+    <p>В комплекте: онлайн-тренажёр (iPhone, Android, ПК), фирменные PDF А4 и база Obsidian навсегда.</p>
+    <button class="action primary" data-link="author"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z M7 9h10M7 13h7"/></svg>Оплатить напрямую / Написать автору</button>
+    <button class="action" data-link="pay"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h5"/></svg>Витрина онлайн-оплаты</button>
+    <button class="action catalog" data-link="catalog"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v6H3zM14 15h7v6h-7z"/></svg>Открыть каталог в боте</button>
+  </div>
+</dialog>
+<script>
+(() => {
+  const dialog = document.getElementById('access');
+  const links = {"author":["https://t.me/history_tutor",true],"pay":["https://vk.ru/anatomia_kazusa",false],"catalog":["https://t.me/anatomia_kazusa_bot?start=catalog",true]};
+  document.querySelector('.btn-demo-cta').onclick = () => dialog.showModal();
+  dialog.querySelector('.dismiss').onclick = () => dialog.close();
+  dialog.onclick = event => {
+    if (event.target === dialog) dialog.close();
+    const button = event.target.closest('[data-link]');
+    if (button) openSmartLink(...links[button.dataset.link]);
+  };
+})();
+</script>
+
 <div class="layout">
   <div class="aside-backdrop" id="aside-backdrop" onclick="closeAside()"></div>
   <aside id="sidebar">
@@ -417,19 +497,17 @@
 <div id="lightbox"><button class="close" aria-label="Закрыть">✕</button><img alt=""><div class="lb-svg"></div></div>
 
 <script>
-try {
-  if (window.Telegram && window.Telegram.WebApp) {
-    window.Telegram.WebApp.ready();
 
-    const app = window.Telegram.WebApp;
-    if (app.platform !== 'unknown') {
-      app.expand();
-      if (app.isVersionAtLeast('8.0') && app.requestFullscreen && !app.isFullscreen) {
-        app.requestFullscreen();
-      }
-    }
+const tg = window.Telegram?.WebApp;
+try { tg?.ready?.(); } catch (_) {}
+try { tg?.expand?.(); } catch (_) {}
+
+try {
+  if (tg?.platform && tg.platform !== 'unknown' && tg.isVersionAtLeast?.('8.0') && !tg.isFullscreen) {
+    tg.requestFullscreen?.();
   }
 } catch (_) {}
+
 
 const IS_PROTECTED = false;
 const MODULE_SLUG = "demo";
