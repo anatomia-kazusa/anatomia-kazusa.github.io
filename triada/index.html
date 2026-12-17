@@ -339,6 +339,7 @@
     .doc-title { font-size: 21px; }
     input, select, .controls input, .controls select { font-size: 16px !important; }
   }
+  .print-watermark { display: none; }
   @media print {
     :root, body, body.light { --bg:#fff; --panel:#fff; --border:#d8dfe8; --text:#000; --muted:#444; --acc:#6b5217; --acc-bg:#f6efe0; --code:#f5f5f5;
       --def-bg:#FBF9F4; --def-bar:#C89B3C; --def-title:#8A6620; --warn-bg:#FDF7F5; --warn-bar:#9F2B2B; --warn-title:#8C2323; --note-bg:#F3F2EE; --note-bar:#8B95A7; --note-title:#4B5568; --link:#264673; --shadow:none; }
@@ -346,12 +347,14 @@
     body, main { height: auto !important; overflow: visible !important; background: #fff !important; color: #000 !important; padding: 0 !important; display: block !important; }
     .card-block { border: none !important; padding: 0 !important; box-shadow: none !important; }
     .callout { break-inside: avoid; }
+    .print-watermark { display: block !important; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-32deg); font-family: Georgia, "Times New Roman", serif; font-size: 26pt; font-weight: 700; letter-spacing: 2px; color: rgba(18, 24, 38, 0.068); white-space: nowrap; pointer-events: none; z-index: 9999; text-align: center; line-height: 1.4; }
     body.print-student .answer-panel { display: none !important; }
     body.print-trainer .answer-panel { display: block !important; }
   }
 </style>
 </head>
 <body class="locked">
+<div class="print-watermark">§ АНАТОМИЯ КАЗУСА<br><span style="font-size:13pt;letter-spacing:1.2px;">vk.ru/anatomia_kazusa</span></div>
 <div id="lock-screen">
   <div class="lock-card">
     <div class="lock-logo">§ АНАТОМИЯ КАЗУСА</div>
@@ -443,7 +446,7 @@ const PASS_STORAGE_KEY = "ak_pass_" + MODULE_SLUG;
 const STORAGE_KEY = "ak_done_COMBO";
 const THEME_KEY = "ak_theme_global";
 const PBKDF2_ITERS = 100000;
-const ENCRYPTED_PARTS = ["./part1.enc?v=dfe497ff8b61f88b","./part2.enc?v=aec046535abd01c9","./part3.enc?v=9d59a6a3653a17b9"];
+const ENCRYPTED_PARTS = ["./part1.enc?v=1787b4e11c574870","./part2.enc?v=51290503c30abc79","./part3.enc?v=0536cceb42f87c29","./part4.enc?v=d44be0d4ae186ff4"];
 const ENCRYPTED_PAYLOAD = null;
 
 let DOCS = [];
@@ -464,7 +467,15 @@ let DOCS = [];
   });
 })();
 
-let doneSet = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+// Embedded browsers can disable storage. Keep the current session usable.
+function loadProgress() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (Array.isArray(ids)) return new Set(ids);
+  } catch (_) {}
+  return new Set();
+}
+let doneSet = loadProgress();
 let currentTab = "task";
 let currentId = null;
 let historyStack = [];
@@ -672,7 +683,7 @@ function updateMobileNavButtons() {
 }
 
 function setupShell() {
-  if (localStorage.getItem(THEME_KEY) === "light") document.body.classList.add("light");
+  try { if (localStorage.getItem(THEME_KEY) === "light") document.body.classList.add("light"); } catch (_) {}
   ["f-mod", "f-ol", "f-yr", "f-st", "f-topic"].forEach(id => document.getElementById(id).addEventListener("change", onFilter));
   document.getElementById("q").addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = setTimeout(onSearch, 140); });
 
@@ -955,7 +966,7 @@ function openDoc(id, pushHist, keepFromResults = false) {
       offer = demoOffer(d.module,complete);
       let seen=false;
       try{seen=!!localStorage.getItem("ak_demo_guide")}catch{}
-      if(!seen && !complete) h+='<div id="demo-help" class="demo-help no-print">В демо 3 задачи и 2 конспекта. Сначала решите задачу, затем откройте ответ и разбор. Для печати выберите лист ученика или тренера.<button class="btn" id="dismiss-guide">Понятно</button></div>';
+      if(!seen && !complete) h+='<div id="demo-help" class="demo-help no-print">В демо 4 задачи и 3 конспекта. Сначала решите задачу, затем откройте ответ и разбор. Для печати выберите лист ученика или тренера.<button class="btn" id="dismiss-guide">Понятно</button></div>';
     }
     h += `<div class="card-block"><h2>Условие задачи</h2>${d.q_html}</div>
       <div class="task-bar no-print">
@@ -1012,7 +1023,7 @@ function toggleAnswer() {
 }
 function toggleDone(id) {
   if (doneSet.has(id)) doneSet.delete(id); else doneSet.add(id);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet]));
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...doneSet])); } catch (_) {}
   updateProgress();
   const open = document.getElementById("ans-box") && document.getElementById("ans-box").classList.contains("open");
   openDoc(id, false, fromResults);
@@ -1025,7 +1036,7 @@ function printMode(mode) {
 }
 function toggleTheme() {
   const light = document.body.classList.toggle("light");
-  localStorage.setItem(THEME_KEY, light ? "light" : "dark");
+  try { localStorage.setItem(THEME_KEY, light ? "light" : "dark"); } catch (_) {}
 }
 
 boot();
